@@ -1,0 +1,47 @@
+* { box-sizing: border-box; margin: 0 }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b090d; cursor: default; user-select: none }
+
+/* the picture, and what moves in front of it */
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden }
+#world > * { position: absolute; left: 0; top: 0 }
+#still { width: 100%; height: 100%; object-fit: cover }
+#glow, #dust { mix-blend-mode: screen }
+#glow i { position: absolute; border-radius: 50%; translate: -50% -50%; will-change: opacity; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255,150,60,.5), rgba(255,130,40,.16) 35%, rgba(255,120,30,0)) }
+
+/* everything on the upright screen is laid out at 1080 x 1920 and scaled to fit */
+#side { display: none; position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0;
+  color: #fff; font: 400 30px/1.25 "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums }
+body.tall #side { display: block }
+
+#when { position: absolute; left: 78px; top: 52px; text-shadow: 0 2px 30px rgba(0,0,0,.55) }
+#clock { font-weight: 600; font-size: 208px; line-height: 1; letter-spacing: -7px; margin-left: -12px }
+#date { font-size: 42px; font-weight: 600; margin-top: 2px }
+#sky { font-size: 32px; margin-top: 4px }
+
+#grid { position: absolute; left: 44px; right: 44px; bottom: 58px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px }
+
+/* clear glass: the picture bends at the rim (glass.js), and the rim catches light */
+.g { position: relative; grid-column: span 2; border-radius: 52px; padding: 23px 38px 24px; text-shadow: 0 1px 10px rgba(0,0,0,.45);
+  background: linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.05) 45%, rgba(255,255,255,.09));
+  box-shadow: 0 24px 60px rgba(0,0,0,.35), inset 0 0 26px rgba(255,255,255,.07) }
+.g::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: linear-gradient(150deg, rgba(255,255,255,.75), rgba(255,255,255,.12) 28%, rgba(255,255,255,.06) 68%, rgba(255,255,255,.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0) }
+.half { grid-column: span 1 }
+
+.row { display: flex; align-items: center; gap: 26px }
+.apart { justify-content: space-between }
+.huge { font-size: 128px; font-weight: 600; line-height: .95; letter-spacing: -4px }
+.num { font-size: 66px; font-weight: 600; line-height: 1.1; letter-spacing: -1.5px }
+.t { font-size: 30px; font-weight: 600 }
+.s { font-size: 26px }
+.dim { color: rgba(255,255,255,.78) }
+.warn { color: #ffb38a }
+.ring { width: 126px; height: 126px; flex: none }
+.ring text { font: 600 34px "Segoe UI", system-ui, sans-serif; fill: currentColor; text-anchor: middle }
+
+#song > .row > div { min-width: 0 }
+#art { width: 82px; height: 82px; border-radius: 20px; object-fit: cover; flex: none }
+#tune, #by { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }

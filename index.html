@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Knight in the cellar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="world">
+  <img id="still" alt="">
+  <div id="glow"></div>
+  <canvas id="dust"></canvas>
+</div>
+
+<!-- the filters that bend the light at the rim of each panel, made in glass.js -->
+<svg width="0" height="0" style="position:absolute"><defs id="lens"></defs></svg>
+
+<div id="side">
+  <div id="when">
+    <div id="clock"></div>
+    <div id="date"></div>
+    <div id="sky"></div>
+  </div>
+  <div id="grid"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="glass.js"></script>
+<script src="scene.js"></script>
+<script src="widgets.js"></script>
+</body>
+</html>

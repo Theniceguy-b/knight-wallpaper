@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Both screens</title>
+<!-- Shows the wide and the upright screen side by side, to look at it without setting it as a wallpaper. -->
+<style>
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; gap: 1vw; padding: 1vw; box-sizing: border-box; background: #08070a }
+iframe { border: 0; border-radius: 6px }
+.wide { width: 76vw; height: calc(76vw * 1440 / 5120) }
+.tall { width: 21vw; height: calc(21vw * 1920 / 1080) }
+</style>
+<iframe class="wide" src="index.html" title="The wide screen"></iframe>
+<iframe class="tall" src="index.html" title="The upright screen"></iframe>
+</html>
